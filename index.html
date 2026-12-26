@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudentInfo | Student Information System</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-route="dashboard"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span>Student<span>Info</span></span></a>
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="#dashboard" data-route="dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="#students" data-route="students"><i class="fa-solid fa-user-group"></i><span>Students</span></a>
+        <a class="nav-link" href="#registration" data-route="registration"><i class="fa-solid fa-user-plus"></i><span>Registration</span></a>
+        <a class="nav-link" href="#academics" data-route="academics"><i class="fa-solid fa-book-open"></i><span>Academics</span></a>
+        <a class="nav-link" href="#attendance" data-route="attendance"><i class="fa-solid fa-calendar-check"></i><span>Attendance</span></a>
+        <a class="nav-link" href="#fees" data-route="fees"><i class="fa-solid fa-indian-rupee-sign"></i><span>Fee Management</span></a>
+        <a class="nav-link" href="#documents" data-route="documents"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+        <a class="nav-link" href="#reports" data-route="reports"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a>
+        <a class="nav-link" href="#id-card" data-route="id-card"><i class="fa-solid fa-id-card"></i><span>ID Cards</span></a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar">AS</div><div><strong>Admin User</strong><small>Administrator</small></div>
+        <button class="icon-btn" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb"><span>Student Information System</span><strong id="pageTitle">Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="global-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch" placeholder="Search students..." aria-label="Search students"></div>
+          <button class="icon-btn" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+          <button class="icon-btn notification-btn" title="Notifications"><i class="fa-solid fa-bell"></i><span></span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="dashboard" class="page active">
+          <div class="page-heading"><div><p class="eyebrow">Overview</p><h1>Good morning, Admin</h1><p>Here is what is happening across your institution today.</p></div><button class="btn btn-primary" data-route-action="registration"><i class="fa-solid fa-plus"></i> New Student</button></div>
+          <div class="stats-grid" id="dashboardStats"></div>
+          <div class="dashboard-grid">
+            <div class="card chart-card"><div class="card-header"><div><h3>Academic Performance</h3><p>Average GPA by department</p></div><select id="performancePeriod"><option>Current Year</option><option>Previous Year</option></select></div><canvas id="performanceChart"></canvas></div>
+            <div class="card chart-card"><div class="card-header"><div><h3>Students by Department</h3><p>Active enrollment distribution</p></div></div><canvas id="departmentChart"></canvas></div>
+          </div>
+          <div class="dashboard-grid bottom-grid">
+            <div class="card"><div class="card-header"><div><h3>Recent Registrations</h3><p>Latest student admissions</p></div><button class="text-btn" data-route-action="students">View all</button></div><div id="recentStudents" class="table-mini"></div></div>
+            <div class="card"><div class="card-header"><div><h3>Recent Activities</h3><p>Latest system updates</p></div></div><div id="recentActivities" class="activity-list"></div></div>
+          </div>
+        </section>
+
+        <section id="students" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Directory</p><h1>Student Management</h1><p>Manage student profiles and enrollment records.</p></div><button class="btn btn-primary" data-route-action="registration"><i class="fa-solid fa-plus"></i> Add Student</button></div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-field"><i class="fa-solid fa-magnifying-glass"></i><input id="studentSearch" placeholder="Search name or ID"></div>
+              <select id="departmentFilter"><option value="">All Departments</option></select><select id="yearFilter"><option value="">All Years</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select><select id="statusFilter"><option value="">All Status</option><option>Active</option><option>Inactive</option></select>
+              <button class="btn btn-secondary" id="studentSort"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A-Z</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Student</th><th>ID</th><th>Department</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead><tbody id="studentTable"></tbody></table></div>
+            <div class="pagination" id="studentPagination"></div>
+          </div>
+        </section>
+
+        <section id="registration" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Enrollment</p><h1>Student Registration</h1><p>Create a complete student profile in a few steps.</p></div></div>
+          <div class="card form-card">
+            <div class="steps" id="registrationSteps"><div class="step active" data-step="1"><span>1</span><p>Personal</p></div><div class="step" data-step="2"><span>2</span><p>Address</p></div><div class="step" data-step="3"><span>3</span><p>Academic</p></div><div class="step" data-step="4"><span>4</span><p>Guardian</p></div></div>
+            <form id="registrationForm" novalidate>
+              <div class="form-step active" data-step="1">
+                <h3>Personal Information</h3><div class="form-grid">
+                  <label>Full Name *<input name="name" required></label><label>Date of Birth *<input type="date" name="dob" required></label><label>Gender *<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label><label>Nationality<input name="nationality" value="Indian"></label><label>Blood Group<select name="bloodGroup"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>Contact Number *<input name="phone" pattern="[0-9]{10}" required></label>
+                </div>
+              </div>
+              <div class="form-step" data-step="2"><h3>Address Information</h3><div class="form-grid"><label class="span-2">Permanent Address<textarea name="permanentAddress" required></textarea></label><label class="span-2">Current Address<textarea name="currentAddress"></textarea></label><label>City *<input name="city" required></label><label>State *<input name="state" required></label><label>PIN Code *<input name="pin" pattern="[0-9]{6}" required></label><label>Country<input name="country" value="India"></label></div></div>
+              <div class="form-step" data-step="3"><h3>Academic Information</h3><div class="form-grid"><label>Student ID *<input name="studentId" required></label><label>Department *<select name="department" required></select></label><label>Year *<select name="year" required><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></label><label>Semester *<select name="semester" required><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option></select></label><label>Enrollment Date *<input type="date" name="enrollmentDate" required></label><label>Academic Status<select name="status"><option>Active</option><option>Inactive</option></select></label><label>GPA / CGPA<input type="number" name="gpa" min="0" max="10" step="0.01"></label></div></div>
+              <div class="form-step" data-step="4"><h3>Parent / Guardian Information</h3><div class="form-grid"><label>Father's Name<input name="father"></label><label>Mother's Name<input name="mother"></label><label>Guardian Contact *<input name="guardianPhone" pattern="[0-9]{10}" required></label><label>Guardian Email *<input type="email" name="guardianEmail" required></label><label>Relationship<select name="relationship"><option>Father</option><option>Mother</option><option>Guardian</option></select></label></div></div>
+              <div class="form-actions"><button type="button" class="btn btn-secondary" id="registrationPrev" disabled>Previous</button><button type="button" class="btn btn-primary" id="registrationNext">Next</button><button type="submit" class="btn btn-primary" id="registrationSubmit" hidden>Complete Registration</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="academics" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Academic Records</p><h1>Academics</h1><p>Add and review student subject results.</p></div><button class="btn btn-primary" id="addAcademicBtn"><i class="fa-solid fa-plus"></i> Add Record</button></div>
+          <div class="card"><div class="toolbar"><select id="academicStudentFilter"><option value="">All Students</option></select><button class="btn btn-secondary" id="exportAcademics"><i class="fa-solid fa-download"></i> CSV</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Subject</th><th>Academic Year</th><th>Semester</th><th>Credits</th><th>Grade</th><th>GPA</th><th>Actions</th></tr></thead><tbody id="academicTable"></tbody></table></div></div>
+        </section>
+
+        <section id="attendance" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Attendance</p><h1>Attendance Management</h1><p>Record and review subject-wise attendance.</p></div><button class="btn btn-primary" id="markAttendanceBtn"><i class="fa-solid fa-calendar-plus"></i> Mark Attendance</button></div>
+          <div class="stats-grid small" id="attendanceStats"></div>
+          <div class="card"><div class="toolbar"><input type="date" id="attendanceDateFilter"><select id="attendanceStudentFilter"><option value="">All Students</option></select><select id="attendanceStatusFilter"><option value="">All Status</option><option>Present</option><option>Absent</option><option>OD</option></select></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Date</th><th>Subject</th><th>Status</th><th>Actions</th></tr></thead><tbody id="attendanceTable"></tbody></table></div></div>
+        </section>
+
+        <section id="fees" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Finance</p><h1>Fee Management</h1><p>Track payments, dues and receipts.</p></div><button class="btn btn-primary" id="addFeeBtn"><i class="fa-solid fa-plus"></i> Add Fee</button></div>
+          <div class="stats-grid small" id="feeStats"></div>
+          <div class="card"><div class="toolbar"><select id="feeStudentFilter"><option value="">All Students</option></select><select id="feeStatusFilter"><option value="">All Status</option><option>Paid</option><option>Pending</option></select></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Fee Type</th><th>Total</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="feeTable"></tbody></table></div></div>
+        </section>
+
+        <section id="documents" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Records</p><h1>Student Documents</h1><p>Manage profile documents securely.</p></div><button class="btn btn-primary" id="uploadDocumentBtn"><i class="fa-solid fa-upload"></i> Upload Document</button></div>
+          <div class="card"><div class="toolbar"><select id="documentStudentFilter"><option value="">All Students</option></select></div><div class="document-grid" id="documentGrid"></div></div>
+        </section>
+
+        <section id="reports" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Analytics</p><h1>Reports</h1><p>Generate institution-wide reports.</p></div><button class="btn btn-secondary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save PDF</button></div>
+          <div class="report-grid">
+            <div class="card report-card"><i class="fa-solid fa-users"></i><h3>Student Report</h3><p>Complete student directory</p><button class="btn btn-secondary" data-export="students">Export CSV</button></div>
+            <div class="card report-card"><i class="fa-solid fa-building"></i><h3>Department Report</h3><p>Enrollment by department</p><button class="btn btn-secondary" data-export="departments">Export CSV</button></div>
+            <div class="card report-card"><i class="fa-solid fa-calendar-check"></i><h3>Attendance Report</h3><p>Daily attendance records</p><button class="btn btn-secondary" data-export="attendance">Export CSV</button></div>
+            <div class="card report-card"><i class="fa-solid fa-chart-line"></i><h3>Academic Report</h3><p>Grades and GPA records</p><button class="btn btn-secondary" data-export="academics">Export CSV</button></div>
+            <div class="card report-card"><i class="fa-solid fa-wallet"></i><h3>Fee Report</h3><p>Payment status summary</p><button class="btn btn-secondary" data-export="fees">Export CSV</button></div>
+          </div>
+        </section>
+
+        <section id="id-card" class="page">
+          <div class="page-heading"><div><p class="eyebrow">Identity</p><h1>Student ID Cards</h1><p>Select a student and print a professional campus card.</p></div></div>
+          <div class="id-layout"><div class="card"><label>Select Student<select id="idCardStudent"></select></label><button class="btn btn-primary" id="printIdCard"><i class="fa-solid fa-print"></i> Print ID Card</button></div><div id="idCardPreview"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button><div id="modalContent"></div></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/academics.js"></script>
+  <script src="js/attendance.js"></script>
+  <script src="js/fees.js"></script>
+  <script src="js/documents.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

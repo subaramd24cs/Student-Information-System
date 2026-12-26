@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login | StudentInfo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-body">
+  <div class="auth-shell"><section class="auth-showcase"><div class="brand auth-brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span>Student<span>Info</span></span></div><div><p class="eyebrow">Student Information System</p><h1>Empower every<br><em>academic journey.</em></h1><p>A unified platform for student records, academics, attendance and institutional finance.</p></div><div class="auth-proof"><div class="proof-avatars">A<span>S</span><span>R</span></div><p><strong>Trusted campus workspace</strong><br>Designed for modern institutions</p></div></section>
+  <section class="auth-panel"><form id="loginForm" class="auth-form" novalidate><p class="eyebrow">Welcome back</p><h2>Sign in to StudentInfo</h2><p class="muted">Use the documented frontend demo account.</p>
+    <label>Email address<input type="email" id="loginEmail" required placeholder="admin@studentinfo.demo"></label>
+    <label>Password<div class="password-field"><input type="password" id="loginPassword" required placeholder="Demo password"><button type="button" id="togglePassword" aria-label="Show password"><i class="fa-solid fa-eye"></i></button></div></label>
+    <div class="auth-options"><label class="check"><input type="checkbox" id="remember"> Remember me</label><a href="#" id="forgotPassword">Forgot password?</a></div>
+    <button class="btn btn-primary btn-full" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+    <p class="auth-switch">New to StudentInfo? <a href="register.html">Create account</a></p>
+  </form></section></div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/auth.js"></script>
+</body>
+</html>

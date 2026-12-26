@@ -1,0 +1,24 @@
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies and package-manager output
+node_modules/
+vendor/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+
+# Temporary and build output
+*.tmp
+*.temp
+*.cache
+dist/
+build/
+coverage/
